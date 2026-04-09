@@ -57,7 +57,29 @@ try {
         'val' => '<script>console.log(\'Mock FB Pixel from DB\');</script>'
     ]);
 
-    echo "Migração rodou com sucesso! Tabelas 'pages' e 'seo_settings' criadas e populadas (se não existiam)." . PHP_EOL;
+    // Tabela de Usuários (Login do Admin)
+    $db->exec("
+        CREATE TABLE IF NOT EXISTS users (
+            id SERIAL PRIMARY KEY,
+            name VARCHAR(255) NOT NULL,
+            email VARCHAR(255) UNIQUE NOT NULL,
+            password VARCHAR(255) NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    ");
+
+    $stmtUser = $db->prepare("
+        INSERT INTO users (name, email, password)
+        VALUES (:name, :email, :password)
+        ON CONFLICT (email) DO NOTHING;
+    ");
+    $stmtUser->execute([
+        'name' => 'Administrador',
+        'email' => 'admin@email.com',
+        'password' => password_hash('admin123', PASSWORD_DEFAULT)
+    ]);
+
+    echo "Migração rodou com sucesso! Tabelas 'pages', 'seo_settings' e 'users' prontas." . PHP_EOL;
 
 } catch (Exception $e) {
     echo "Erro na migração: " . $e->getMessage() . PHP_EOL;

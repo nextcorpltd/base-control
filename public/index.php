@@ -1,5 +1,8 @@
 <?php
 
+// Arranca motor de sessões nativo PHP
+session_start();
+
 use App\Core\Env;
 use App\Core\Router;
 
@@ -15,9 +18,15 @@ Env::load(BASE_PATH . '/.env');
 // Instanciar o Router
 $router = new Router();
 
-// Definir Rotas
+// Definir Rotas Públicas
 $router->get('/', ['App\Controllers\HomeController', 'index']);
 $router->get('/teste/{name}', ['App\Controllers\HomeController', 'test']);
+
+// Definir Rotas do Backend (Admin Panel)
+$router->get('/admin/login', ['App\Controllers\AdminController', 'login']);
+$router->post('/admin/login', ['App\Controllers\AdminController', 'authenticate']);
+$router->get('/admin/logout', ['App\Controllers\AdminController', 'logout']);
+$router->get('/admin', ['App\Controllers\AdminController', 'dashboard']);
 
 // Dispatch (pegar o URI da request)
 $uri = $_SERVER['REQUEST_URI'];
