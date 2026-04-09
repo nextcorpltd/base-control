@@ -16,4 +16,18 @@ class SeoSetting extends Model
         
         return $result !== false ? (string)$result : null;
     }
+
+    /**
+     * Motor nativo Postgres de UPSERT (Save OR Update caso conflita com UNIQUE ID)
+     */
+    public static function set(string $key, ?string $value): void
+    {
+        $stmt = self::db()->prepare("
+            INSERT INTO " . static::getTable() . " (setting_key, setting_value) 
+            VALUES (:key, :val) 
+            ON CONFLICT (setting_key) DO UPDATE 
+            SET setting_value = EXCLUDED.setting_value
+        ");
+        $stmt->execute(['key' => $key, 'val' => $value]);
+    }
 }

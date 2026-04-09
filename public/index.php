@@ -36,6 +36,10 @@ $router->get('/admin/pages/edit/{id}', ['App\Controllers\AdminPageController', '
 $router->post('/admin/pages/edit/{id}', ['App\Controllers\AdminPageController', 'update']);
 $router->get('/admin/pages/delete/{id}', ['App\Controllers\AdminPageController', 'delete']);
 
+// Rotas SEO Admin
+$router->get('/admin/seo', ['App\Controllers\AdminSeoController', 'index']);
+$router->post('/admin/seo', ['App\Controllers\AdminSeoController', 'store']);
+
 // Catch-All Frontend (Gere Slugs dinâmicas lendo da BD. Mantém-se de propósito no Fim)
 $router->get('/{slug}', ['App\Controllers\PageController', 'show']);
 
