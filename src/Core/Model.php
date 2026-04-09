@@ -76,4 +76,37 @@ abstract class Model
         $stmt = static::db()->prepare($sql);
         return $stmt->execute($data);
     }
+
+    /**
+     * Atualiza os campos do registo mapeando array dinamicamente
+     */
+    public static function update(int $id, array $data): bool
+    {
+        $table = static::getTable();
+        $pk = static::$primaryKey;
+        
+        $setParts = [];
+        foreach (array_keys($data) as $key) {
+            $setParts[] = "{$key} = :{$key}";
+        }
+        $setSql = implode(', ', $setParts);
+        
+        $sql = "UPDATE {$table} SET {$setSql} WHERE {$pk} = :id";
+        
+        $stmt = static::db()->prepare($sql);
+        $data['id'] = $id; 
+        return $stmt->execute($data);
+    }
+
+    /**
+     * Apaga a linha nativamente a partir de um valor da Key Absoluta
+     */
+    public static function delete(int $id): bool
+    {
+        $table = static::getTable();
+        $pk = static::$primaryKey;
+        
+        $stmt = static::db()->prepare("DELETE FROM {$table} WHERE {$pk} = :id");
+        return $stmt->execute(['id' => $id]);
+    }
 }

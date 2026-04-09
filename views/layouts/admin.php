@@ -29,8 +29,8 @@
     <aside>
         <div class="brand">Base<span>CMS</span></div>
         <nav>
-            <a href="/admin" class="active">Painel Geral</a>
-            <a href="#" style="opacity: 0.5; cursor: not-allowed">Páginas</a>
+            <a href="/admin" <?= strpos($_SERVER['REQUEST_URI'], '/admin/pages') === false ? 'class="active"' : '' ?>>Painel Central</a>
+            <a href="/admin/pages" <?= strpos($_SERVER['REQUEST_URI'], '/admin/pages') !== false ? 'class="active"' : '' ?>>Conteúdos FrontOffice</a>
             <a href="#" style="opacity: 0.5; cursor: not-allowed">Estatísticas SEO</a>
         </nav>
         <div class="logout">

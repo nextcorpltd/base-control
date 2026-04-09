@@ -28,6 +28,14 @@ $router->post('/admin/login', ['App\Controllers\AdminController', 'authenticate'
 $router->get('/admin/logout', ['App\Controllers\AdminController', 'logout']);
 $router->get('/admin', ['App\Controllers\AdminController', 'dashboard']);
 
+// Rotas Base de Dados Frontais (CRUD Pages)
+$router->get('/admin/pages', ['App\Controllers\AdminPageController', 'index']);
+$router->get('/admin/pages/create', ['App\Controllers\AdminPageController', 'create']);
+$router->post('/admin/pages/create', ['App\Controllers\AdminPageController', 'store']);
+$router->get('/admin/pages/edit/{id}', ['App\Controllers\AdminPageController', 'edit']);
+$router->post('/admin/pages/edit/{id}', ['App\Controllers\AdminPageController', 'update']);
+$router->get('/admin/pages/delete/{id}', ['App\Controllers\AdminPageController', 'delete']);
+
 // Dispatch (pegar o URI da request)
 $uri = $_SERVER['REQUEST_URI'];
 $method = $_SERVER['REQUEST_METHOD'];
