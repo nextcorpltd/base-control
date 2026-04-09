@@ -36,4 +36,10 @@ class HomeController
             'db_content' => $page['content']
         ]);
     }
+
+    public function test(string $name): void
+    {
+        echo "<h1 style='font-family: sans-serif'>Teste de Rota Dinâmica</h1>";
+        echo "<p style='font-family: sans-serif'>Olá, <strong>" . htmlspecialchars($name) . "</strong>! O parâmetro da URL foi mapeado e capturado com sucesso.</p>";
+    }
 }

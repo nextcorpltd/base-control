@@ -31,12 +31,20 @@ class Router
         $path = parse_url($uri, PHP_URL_PATH);
         
         foreach ($this->routes as $route) {
-            if ($route['method'] === $method && $route['path'] === $path) {
+            // Converte {param} em um grupo de captura regex (?P<param>[a-zA-Z0-9_-]+)
+            $pattern = preg_replace('/\{([a-zA-Z0-9_]+)\}/', '(?P<\1>[a-zA-Z0-9_-]+)', $route['path']);
+            // O caminho precisa dar match exatamente no padrão montado
+            $pattern = '#^' . $pattern . '$#';
+
+            if ($route['method'] === $method && preg_match($pattern, $path, $matches)) {
                 $controllerClass = $route['handler'][0];
                 $methodName = $route['handler'][1];
                 
+                // Filtra matches para manter apenas as chaves strings nomeadas (os parâmetros identificados)
+                $params = array_filter($matches, 'is_string', ARRAY_FILTER_USE_KEY);
+                
                 $controller = new $controllerClass();
-                $controller->$methodName();
+                $controller->$methodName(...array_values($params));
                 return;
             }
         }

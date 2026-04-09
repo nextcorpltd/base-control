@@ -17,6 +17,7 @@ $router = new Router();
 
 // Definir Rotas
 $router->get('/', ['App\Controllers\HomeController', 'index']);
+$router->get('/teste/{name}', ['App\Controllers\HomeController', 'test']);
 
 // Dispatch (pegar o URI da request)
 $uri = $_SERVER['REQUEST_URI'];
