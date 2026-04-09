@@ -1,36 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- Renderizador SEO dinâmico -->
+    <!-- Renderizador SEO Original da Classe View -->
     <?= \App\Core\View::renderSeoHead() ?>
 
-    <!-- Renderizador Pixel dinâmico -->
-    <?= \App\Core\View::renderPixels() ?>
+    <!-- Fontes Premium Inter do Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Link Direto ao Motor de Estilização CMS -->
+    <link rel="stylesheet" href="/css/style.css">
 
-    <style>
-        /* Estilos básicos inline apenas para testar sem arquivos CSS externos no momento */
-        body { font-family: 'Inter', sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; }
-        header { background: #2c3e50; color: #ecf0f1; padding: 1rem 0; text-align: center; }
-        main { max-width: 800px; margin: 2rem auto; padding: 2rem; background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        footer { text-align: center; padding: 1rem; color: #7f8c8d; font-size: 0.9rem; margin-top: 2rem;}
-    </style>
+    <!-- Auto-Injetor de SEO e Pixels de Rastreamento (Guardados no Admin Panel) -->
+    <?= \App\Core\View::renderPixels() ?>
 </head>
 <body>
 
     <header>
-        <h1>Meu CMS Moderno</h1>
+        <div class="header-container">
+            <a href="/" class="logo">Base<span>CMS</span></a>
+            <nav class="main-nav">
+                <!-- Simulação de Menu para demonstrar navegabilidade interna de Páginas Criadas na BD -->
+                <!-- As slugs "sobre-nos" ou "contactos" teriam de ser criadas fisicamente na Dashboard primeiro -->
+                <a href="/">Início Real</a>
+                <a href="/sobre-nos">Sobre Nós (Demo)</a>
+                <a href="/contactos">Contactos</a>
+                
+                <?php if(isset($_SESSION) && isset($_SESSION['user_id'])): ?>
+                    <a href="/admin" style="background: rgba(248, 113, 113, 0.1); color: #fca5a5; padding: 0.4rem 1rem; border-radius: 99px; margin-left:1rem;">Ir ao Dashboard &rarr;</a>
+                <?php endif; ?>
+            </nav>
+        </div>
     </header>
 
     <main>
-        <!-- Variável $content é injetada automaticamente pela Classe View -->
+        <!-- Buraco Dinâmico (Core Views Engine) -->
         <?= $content ?>
     </main>
 
     <footer>
-        &copy; <?= date('Y') ?> - Feito com arquitetura sob medida.
+        <div class="footer-container">
+            <p>&copy; <?= date('Y') ?> Gerado num Custom CMS Rápido - PHP, MVC e PostgreSQL.</p>
+        </div>
     </footer>
 
 </body>
