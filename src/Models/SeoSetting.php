@@ -2,18 +2,18 @@
 
 namespace App\Models;
 
-use App\Core\Database;
-use PDO;
+use App\Core\Model;
 
-class SeoSetting
+class SeoSetting extends Model
 {
+    protected static string $table = 'seo_settings';
+
     public static function get(string $key): ?string
     {
-        $db = Database::getInstance();
-        $stmt = $db->prepare('SELECT setting_value FROM seo_settings WHERE setting_key = :key LIMIT 1');
+        $stmt = self::db()->prepare('SELECT setting_value FROM ' . static::getTable() . ' WHERE setting_key = :key LIMIT 1');
         $stmt->execute(['key' => $key]);
         $result = $stmt->fetchColumn();
         
-        return $result !== false ? $result : null;
+        return $result !== false ? (string)$result : null;
     }
 }
