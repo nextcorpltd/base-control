@@ -37,9 +37,13 @@ class PageController
             View::addPixelScript($fbPixel);
         }
 
+        // Valida se o administrador determinou alguma vista exclusiva para além do esqueleto universal (page.php)
+        $template = !empty($page['custom_view']) ? $page['custom_view'] : 'page';
+
         // Renderiza no layout padrão (main.php implicito na class core View) 
-        View::render('page', [
-            'content_html' => $page['content']
+        View::render($template, [
+            'content_html' => $page['content'],
+            'page_data' => $page // passamos todo o payload também para flexibilidade extra de templates custom
         ]);
     }
 }

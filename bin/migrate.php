@@ -19,10 +19,16 @@ try {
             title VARCHAR(255) NOT NULL,
             meta_description TEXT,
             content TEXT,
+            custom_view VARCHAR(255) DEFAULT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         );
     ");
+
+    // Adiciona a coluna para instalações existentes (protege dados antigos sem quebrar)
+    try {
+        $db->exec("ALTER TABLE pages ADD COLUMN custom_view VARCHAR(255) DEFAULT NULL;");
+    } catch (Exception $e) { /* Coluna deve já existir */ }
 
     // Tabela Global de SEO (para pixels e scripts)
     $db->exec("

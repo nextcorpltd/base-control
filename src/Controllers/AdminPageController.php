@@ -50,6 +50,7 @@ class AdminPageController
             'title' => $title,
             'slug' => $slug,
             'meta_description' => $_POST['meta_description'] ?? '',
+            'custom_view' => !empty($_POST['custom_view']) ? strtolower(trim($_POST['custom_view'])) : null,
             'content' => $_POST['content'] ?? ''
         ]);
         header('Location: /admin/pages');
@@ -82,6 +83,7 @@ class AdminPageController
             'title' => $title,
             'slug' => $slug,
             'meta_description' => $_POST['meta_description'] ?? '',
+            'custom_view' => !empty($_POST['custom_view']) ? strtolower(trim($_POST['custom_view'])) : null,
             'content' => $_POST['content'] ?? '',
             'updated_at' => date('Y-m-d H:i:s')
         ]);

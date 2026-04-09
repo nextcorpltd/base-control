@@ -27,6 +27,13 @@
         <input type="text" name="meta_description" id="meta_description" value="<?= htmlspecialchars($page['meta_description'] ?? '') ?>"
                style="width: 100%; box-sizing: border-box; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); color: #f8fafc; padding: 1rem; border-radius: 8px; font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#38bdf8'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'">
     </div>
+
+    <div>
+        <label for="custom_view" style="display: block; font-size: 0.95rem; font-weight: 600; color: #f8fafc; margin-bottom: 0.6rem;">Template Personalizado (Opcional)</label>
+        <span style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.8rem; display: block;">Se escrever <strong>contacto</strong> usará o ficheiro fisico basecontrol/views/pages/<strong>contacto</strong>.php em vez do universal! Se deixar em branco, usará a Universal.</span>
+        <input type="text" name="custom_view" id="custom_view" value="<?= htmlspecialchars($page['custom_view'] ?? '') ?>"
+               style="width: 100%; box-sizing: border-box; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.08); color: #f8fafc; padding: 1rem; border-radius: 8px; font-family: inherit; font-size: 1rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#38bdf8'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'">
+    </div>
     
     <div>
         <label for="content" style="display: block; font-size: 0.95rem; font-weight: 600; color: #f8fafc; margin-bottom: 0.6rem;">Markup Físico da Arquitetura Visual</label>
