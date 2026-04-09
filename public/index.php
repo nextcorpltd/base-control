@@ -36,6 +36,9 @@ $router->get('/admin/pages/edit/{id}', ['App\Controllers\AdminPageController', '
 $router->post('/admin/pages/edit/{id}', ['App\Controllers\AdminPageController', 'update']);
 $router->get('/admin/pages/delete/{id}', ['App\Controllers\AdminPageController', 'delete']);
 
+// Catch-All Frontend (Gere Slugs dinâmicas lendo da BD. Mantém-se de propósito no Fim)
+$router->get('/{slug}', ['App\Controllers\PageController', 'show']);
+
 // Dispatch (pegar o URI da request)
 $uri = $_SERVER['REQUEST_URI'];
 $method = $_SERVER['REQUEST_METHOD'];
