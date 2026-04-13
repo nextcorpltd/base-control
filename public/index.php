@@ -40,7 +40,32 @@ $router->get('/admin/pages/delete/{id}', ['App\Controllers\AdminPageController',
 $router->get('/admin/seo', ['App\Controllers\AdminSeoController', 'index']);
 $router->post('/admin/seo', ['App\Controllers\AdminSeoController', 'store']);
 
-// Catch-All Frontend (Gere Slugs dinâmicas lendo da BD. Mantém-se de propósito no Fim)
+// Rotas do Gestor de Menus
+$router->get('/admin/menus', ['App\Controllers\AdminMenuController', 'index']);
+$router->get('/admin/menus/create', ['App\Controllers\AdminMenuController', 'create']);
+$router->post('/admin/menus/create', ['App\Controllers\AdminMenuController', 'store']);
+$router->get('/admin/menus/edit/{id}', ['App\Controllers\AdminMenuController', 'edit']);
+$router->post('/admin/menus/edit/{id}', ['App\Controllers\AdminMenuController', 'update']);
+$router->get('/admin/menus/delete/{id}', ['App\Controllers\AdminMenuController', 'delete']);
+
+// Rotas do Gestor de Blog (Notícias)
+$router->get('/admin/posts', ['App\Controllers\AdminPostController', 'index']);
+$router->get('/admin/posts/create', ['App\Controllers\AdminPostController', 'create']);
+$router->post('/admin/posts/create', ['App\Controllers\AdminPostController', 'store']);
+$router->get('/admin/posts/edit/{id}', ['App\Controllers\AdminPostController', 'edit']);
+$router->post('/admin/posts/edit/{id}', ['App\Controllers\AdminPostController', 'update']);
+$router->get('/admin/posts/delete/{id}', ['App\Controllers\AdminPostController', 'delete']);
+
+// Rotas de File Explorer Multimédia
+$router->get('/admin/media', ['App\Controllers\AdminMediaController', 'index']);
+$router->post('/admin/media/upload', ['App\Controllers\AdminMediaController', 'upload']);
+$router->get('/admin/media/delete/{filename}', ['App\Controllers\AdminMediaController', 'delete']);
+
+// Rota de Blog Pública (Frontend)
+$router->get('/blog', ['App\Controllers\BlogController', 'index']);
+$router->get('/blog/{slug}', ['App\Controllers\BlogController', 'show']);
+
+// Catch-All Frontend (Gere Slugs dinâmicas lendo da BD. Mantém-se no Fim)
 $router->get('/{slug}', ['App\Controllers\PageController', 'show']);
 
 // Dispatch (pegar o URI da request)

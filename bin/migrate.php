@@ -39,6 +39,29 @@ try {
         );
     ");
 
+    // Tabela de Menus Ativos
+    $db->exec("
+        CREATE TABLE IF NOT EXISTS menus (
+            id SERIAL PRIMARY KEY,
+            name VARCHAR(100) NOT NULL,
+            url VARCHAR(255) NOT NULL,
+            sort_order INT DEFAULT 0
+        );
+    ");
+
+    // Tabela de Artigos do Blog (Posts)
+    $db->exec("
+        CREATE TABLE IF NOT EXISTS posts (
+            id SERIAL PRIMARY KEY,
+            slug VARCHAR(255) UNIQUE NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            content TEXT,
+            published_at TIMESTAMP NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    ");
+
     // Inserir dados de exemplo (Mock) da Home
     $stmtPage = $db->prepare("
         INSERT INTO pages (slug, title, meta_description, content)

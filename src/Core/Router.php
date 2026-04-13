@@ -31,8 +31,8 @@ class Router
         $path = parse_url($uri, PHP_URL_PATH);
         
         foreach ($this->routes as $route) {
-            // Converte {param} em um grupo de captura regex (?P<param>[a-zA-Z0-9_-]+)
-            $pattern = preg_replace('/\{([a-zA-Z0-9_]+)\}/', '(?P<\1>[a-zA-Z0-9_-]+)', $route['path']);
+            // Converte {param} em um grupo de captura regex (?P<param>[a-zA-Z0-9_.-]+) permitindo pontos para nomes de ficheiros
+            $pattern = preg_replace('/\{([a-zA-Z0-9_]+)\}/', '(?P<\1>[a-zA-Z0-9_.-]+)', $route['path']);
             // O caminho precisa dar match exatamente no padrão montado
             $pattern = '#^' . $pattern . '$#';
 

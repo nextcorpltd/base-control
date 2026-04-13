@@ -24,11 +24,9 @@
         <div class="header-container">
             <a href="/" class="logo">Base<span>CMS</span></a>
             <nav class="main-nav">
-                <!-- Simulação de Menu para demonstrar navegabilidade interna de Páginas Criadas na BD -->
-                <!-- As slugs "sobre-nos" ou "contactos" teriam de ser criadas fisicamente na Dashboard primeiro -->
-                <a href="/">Início Real</a>
-                <a href="/sobre-nos">Sobre Nós (Demo)</a>
-                <a href="/contactos">Contactos</a>
+                <?php foreach(\App\Models\Menu::allSorted() as $m): ?>
+                    <a href="<?= htmlspecialchars($m['url']) ?>"><?= htmlspecialchars($m['name']) ?></a>
+                <?php endforeach; ?>
                 
                 <?php if(isset($_SESSION) && isset($_SESSION['user_id'])): ?>
                     <a href="/admin" style="background: rgba(248, 113, 113, 0.1); color: #fca5a5; padding: 0.4rem 1rem; border-radius: 99px; margin-left:1rem;">Ir ao Dashboard &rarr;</a>
