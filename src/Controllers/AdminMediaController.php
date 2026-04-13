@@ -85,4 +85,29 @@ class AdminMediaController
         header('Location: /admin/media');
         exit;
     }
+
+    public function api()
+    {
+        $this->block();
+        header('Content-Type: application/json');
+        
+        $files = [];
+        if (is_dir($this->uploadDir)) {
+            $scanned = scandir($this->uploadDir);
+            foreach ($scanned as $f) {
+                if ($f !== '.' && $f !== '..' && $f !== '.gitignore') {
+                    $files[] = [
+                        'name' => $f,
+                        'url' => '/uploads/' . $f,
+                        'date' => filemtime($this->uploadDir . $f)
+                    ];
+                }
+            }
+        }
+        
+        usort($files, fn($a, $b) => $b['date'] <=> $a['date']);
+        echo json_encode(['data' => $files]);
+        exit;
+    }
 }
+

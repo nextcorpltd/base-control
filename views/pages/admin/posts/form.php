@@ -34,7 +34,7 @@
     <div>
         <label for="content" style="display: block; font-size: 0.95rem; font-weight: 600; color: #f8fafc; margin-bottom: 0.6rem;">Corpo do Artigo (Markup Raw)</label>
         <span style="font-size: 0.85rem; color: #64748b; margin-bottom: 0.8rem; display: block;">Sejá livre. Suporta `<h1>` Tags ou o Injetor de Biblioteca `img src=url` que estamos a desenvolver!</span>
-        <textarea name="content" id="content" rows="18" required spellcheck="false"
+        <textarea name="content" id="content" class="rich-editor" rows="18" spellcheck="false"
                   style="width: 100%; box-sizing: border-box; background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255,255,255,0.08); color: #a5b4fc; padding: 1.2rem; border-radius: 8px; font-family: monospace; font-size: 0.95rem; outline: none; transition: border-color 0.2s; resize: vertical; line-height: 1.6;" onfocus="this.style.borderColor='#38bdf8'" onblur="this.style.borderColor='rgba(255,255,255,0.08)'"><?= htmlspecialchars($post['content'] ?? '') ?></textarea>
     </div>
     

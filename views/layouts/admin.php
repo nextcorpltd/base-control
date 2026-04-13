@@ -24,6 +24,8 @@
         .user-pill { background: rgba(56, 189, 248, 0.1); color: #38bdf8; padding: 0.4rem 1.2rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.2);}
         .content { padding: 2.5rem; max-width: 1200px; margin: 0 auto; }
     </style>
+    <!-- TinyMCE CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.8.3/tinymce.min.js" referrerpolicy="origin"></script>
 </head>
 <body>
     <aside>
@@ -48,5 +50,73 @@
             <?= $content ?>
         </div>
     </main>
+
+    <!-- Custom Media File Picker Modal for TinyMCE -->
+    <div id="media-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9999; backdrop-filter: blur(4px); align-items: center; justify-content: center;">
+        <div style="background: #0f172a; width: 80%; max-width: 900px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);">
+            <div style="padding: 1rem 1.5rem; background: #1e293b; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; color: #f8fafc;">Selecionar Imagem da Biblioteca</h3>
+                <button onclick="document.getElementById('media-modal').style.display='none'" style="background: none; border: none; color: #f87171; cursor: pointer; font-size: 1.5rem;">&times;</button>
+            </div>
+            <div id="media-modal-body" style="padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; overflow-y: auto; max-height: 60vh;">
+                <!-- Carregado via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Callback helper for TinyMCE
+        let currentTinyCallback;
+
+        tinymce.init({
+            selector: '.rich-editor',
+            plugins: 'image link media autolink lists table code preview searchreplace',
+            toolbar: 'undo redo | formatselect | bold italic | alignleft aligncenter alignright | bullist numlist outdent indent | link image media | code preview',
+            skin: 'oxide-dark',
+            content_css: 'dark',
+            height: 500,
+            file_picker_types: 'image',
+            file_picker_callback: function(callback, value, meta) {
+                if(meta.filetype === 'image') {
+                    // Armazena a callback para devolver a URL da img quando escolhida
+                    currentTinyCallback = callback;
+                    
+                    const modal = document.getElementById('media-modal');
+                    const body = document.getElementById('media-modal-body');
+                    body.innerHTML = '<span style="color:#FFF;">A carregar biblioteca...</span>';
+                    modal.style.display = 'flex';
+                    
+                    fetch('/admin/media/api')
+                        .then(res => res.json())
+                        .then(data => {
+                            if(data.data.length === 0){
+                                body.innerHTML = '<span style="color:#94a3b8;">Nenhum ativo visual encontrado em disco.</span>';
+                                return;
+                            }
+                            body.innerHTML = '';
+                            data.data.forEach(img => {
+                                let el = document.createElement('div');
+                                el.style.border = "1px solid rgba(255,255,255,0.1)";
+                                el.style.borderRadius = "8px";
+                                el.style.overflow = "hidden";
+                                el.style.cursor = "pointer";
+                                el.style.height = "120px";
+                                el.style.background = "#1e293b";
+                                el.innerHTML = `<img src="${img.url}" style="width:100%;height:100%;object-fit:contain;pointer-events:none;" />`;
+                                
+                                el.onclick = function() {
+                                    currentTinyCallback(img.url, {alt: img.name});
+                                    modal.style.display = 'none';
+                                };
+                                body.appendChild(el);
+                            });
+                        })
+                        .catch(err => {
+                            body.innerHTML = '<span style="color:#ef4444;">Erro ao aceder à rede.</span>';
+                        });
+                }
+            }
+        });
+    </script>
 </body>
 </html>

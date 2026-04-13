@@ -60,6 +60,7 @@ $router->get('/admin/posts/delete/{id}', ['App\Controllers\AdminPostController',
 $router->get('/admin/media', ['App\Controllers\AdminMediaController', 'index']);
 $router->post('/admin/media/upload', ['App\Controllers\AdminMediaController', 'upload']);
 $router->get('/admin/media/delete/{filename}', ['App\Controllers\AdminMediaController', 'delete']);
+$router->get('/admin/media/api', ['App\Controllers\AdminMediaController', 'api']);
 
 // Rota de Blog Pública (Frontend)
 $router->get('/blog', ['App\Controllers\BlogController', 'index']);
